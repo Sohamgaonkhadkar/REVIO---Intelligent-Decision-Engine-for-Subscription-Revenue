@@ -1,0 +1,48 @@
+name: Publish Revio simulation
+on:
+  push:
+    branches: [revio-pages-build]
+permissions:
+  contents: write
+concurrency: revio-pages
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build the static portfolio demo
+        working-directory: recoverydesk/apps/web
+        env:
+          VITE_DATA_MODE: simulation
+        run: |
+          set -eu
+          sed -i 's|"/images/|"./images/|g' src/components/PhotoStories.tsx src/pages/LiveWorkspace.tsx
+          sed -i "s/ || window.location.pathname.replace.*/ || 'overview';/" src/state/Workspace.tsx
+          npm ci --include=dev
+          npm run test:integrity
+          npm run build -- --base=./
+          test -s spa/index.html
+          touch spa/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: recoverydesk/apps/web/spa
+      - name: Publish only the built static files
+        working-directory: recoverydesk/apps/web/spa
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git init -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git add -f .
+          git commit -m "Publish Revio simulation from $GITHUB_SHA"
+          gh auth setup-git
+          git push origin HEAD:refs/heads/gh-pages
