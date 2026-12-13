@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: revio-soham
+    runtime: static
+    branch: render-deploy
+    autoDeployTrigger: "off"
+    rootDir: recoverydesk/apps/web
+    buildCommand: npm ci --include=dev && npm run test:integrity && npm run build
+    staticPublishPath: ./spa
+    envVars:
+      - key: NODE_VERSION
+        value: "24.24.0"
+      - key: VITE_DATA_MODE
+        value: simulation
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
