@@ -15,7 +15,7 @@ Built for Indian recurring-payment workflows: UPI AutoPay and card standing inst
 [![XGBoost](https://img.shields.io/badge/XGBoost-Native_categorical-215E91?style=flat-square)](#decision-engine)
 [![Environment](https://img.shields.io/badge/Environment-SIM-F1B34E?style=flat-square)](#project-status)
 
-[**Explore the frontend ↗**](https://revio-luminous.vercel.app) · [Get started](#quick-start) · [Architecture](#architecture) · [Technical guide](docs/TECHNICAL_OVERVIEW.md) · [Documentation](#documentation)
+[**Open the live simulation ↗**](https://revio-soham-3n67.onrender.com) · [Get started](#quick-start) · [Architecture](#architecture) · [Technical guide](docs/TECHNICAL_OVERVIEW.md) · [Documentation](#documentation)
 
 </div>
 
@@ -63,7 +63,7 @@ The Arena interface includes luminous blue surfaces, local typography, photograp
 | **Knowledge retrieval** | pgvector · hashed-lexical embeddings | Reference search kept separate from model features and executable rules. |
 | **Model runtime** | XGBoost · NumPy · YAML registries | Native categorical inference, feature validation, artifact checks and declared fallback. |
 | **Offline research** | Pandas · NumPy · scikit-learn · Optuna | Data preparation, grouped evaluation and model tuning. |
-| **Delivery** | Vercel · Docker Compose · nginx | Frontend hosting and a separate container topology for backend services. |
+| **Delivery** | Render · Docker Compose · nginx | Frontend hosting and a separate container topology for backend services. |
 | **Verification** | TypeScript · Playwright · pytest · Hypothesis · Ruff | Build checks, browser workflows, domain tests, property tests and linting. |
 
 Frontend technologies describe the merged Arena release, whose custom charts replace the older README's Recharts reference. The backend package declares **Python 3.11+**; its container uses **Python 3.12**. Exact dependency ranges live in the [merged frontend package](https://github.com/Sohamgaonkhadkar/REVIO---Intelligent-Decision-Engine-for-Subscription-Revenue/blob/main/recoverydesk/apps/web/package.json) and [backend pyproject.toml](recoverydesk/pyproject.toml).
@@ -97,7 +97,7 @@ flowchart TB
     TRAIN[Offline research and model training] -->|Model and feature contract| ENGINE
 ```
 
-**PostgreSQL is authoritative for backend operation.** The standalone frontend's educational ledger is a separate data mode. Deploying the Vite site to Vercel does not deploy the API, database, worker or XGBoost runtime.
+**PostgreSQL is authoritative for backend operation.** The standalone frontend's educational ledger is a separate data mode. Render serves the static Vite build. The API, database, worker and XGBoost runtime run separately.
 
 ### Decision engine
 
@@ -152,7 +152,7 @@ The integrated build performs TypeScript checks and writes to `spa/`, the direct
 
 ### 2 · Connect the API workspace
 
-Configure these **public build-time settings** in the frontend's local environment file or Vercel project:
+Configure these **public build-time settings** in the frontend's local environment file or hosting project:
 
 ```dotenv
 VITE_DATA_MODE=api
@@ -220,14 +220,14 @@ The following is the **recorded frontend integration baseline from 15 November 2
 
 | Area | Recorded status |
 | :--- | :--- |
-| **Arena frontend** | Integrated and published on Vercel in explicitly labelled standalone simulation mode. |
+| **Arena frontend** | Published on [Render](https://revio-soham-3n67.onrender.com/) in standalone simulation mode. |
 | **Frontend verification** | Production build, 10 fixture invariants and 20 workflow groups passed. |
 | **Responsive checks** | Eight direct routes with refresh; 40 route/width combinations across 1440, 1280, 1024, 768 and 390 pixels passed. |
 | **Assets and browser** | Local fonts/images loaded; the recorded final sweep found no browser errors, failed assets or horizontal overflow. |
 | **API workspace** | Contract workflows passed against controlled responses, including backend-failure isolation. Full live database connectivity was not verified. |
 | **Backend regression** | Targeted run: 40 passed, 2 failed and 2 errored with model activation unavailable. Missing dependencies and Windows artifact hash issues were documented. |
 | **Backend deployment** | No stable reachable backend origin was identified during integration. |
-| **Automatic Git deployment** | The Vercel account's GitHub Login Connection still needed configuration at release time. |
+| **Automatic Git deployment** | Disabled for the Render demo. Deployments use the `render-deploy` branch. |
 
 Some rich charts, scenario tools, saved views and drawer interactions remain specific to the educational fixture workspace. Live API views do not yet reproduce every fixture visualization. The [integration report](https://github.com/Sohamgaonkhadkar/REVIO---Intelligent-Decision-Engine-for-Subscription-Revenue/blob/main/recoverydesk/apps/web/INTEGRATION.md) documents exact coverage and unresolved work.
 
