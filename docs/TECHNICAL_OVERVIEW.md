@@ -3,7 +3,7 @@
 
 # REVIO — Intelligent Revenue Recovery
 
-**Live website:** [revio-luminous.vercel.app](https://revio-luminous.vercel.app/)
+**Live simulation** [revio-soham-3n67.onrender.com](https://revio-soham-3n67.onrender.com/)
 
 **Project description:** A compliance-first, ML-powered revenue recovery system for failed UPI AutoPay and card subscription payments. REVIO combines policy-based safeguards, XGBoost recovery scoring, expected-value action selection, and audit-ready decision logs. The demo uses synthetic data in a simulated environment.
 

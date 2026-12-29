@@ -28,7 +28,7 @@ The default build is **standalone educational simulation**, prominently disclose
 on every route. Its amounts, cases and predictions are authored ZIP fixtures,
 not backend results. A failing backend is never replaced with those fixtures.
 
-For the read-only backend workspace, set these public Vercel build settings:
+For the read-only backend workspace, set these public build settings:
 
 ```text
 VITE_DATA_MODE=api
@@ -75,7 +75,11 @@ is shipped; operational mutations remain outside this read-only integration.
 | Saved views / CSV / rich drawers / recovery river | Original interactions preserved in standalone; API list has server search/filter/pagination and direct investigation |
 | Global journal | Latest 200 API records, explicitly labelled; no claim of full-history export |
 
-## Vercel
+## Hosted simulation
+
+[Open REVIO on Render](https://revio-soham-3n67.onrender.com/). The static site builds from `render-deploy` with `VITE_DATA_MODE=simulation` and publishes `spa`.
+
+### Earlier Vercel deployment
 
 Project: `revio-luminous` under `gaonkhadkarsoham2006-5043`.
 Repository root directory: `recoverydesk/apps/web`; build `npm run build`;
